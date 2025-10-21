@@ -1,11 +1,13 @@
 package ph.edu.comteq.vergarabylcelab3
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -48,6 +51,7 @@ class ExploreActivity : ComponentActivity() {
 
 @Composable
 fun ExploreSpace() {
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -120,6 +124,8 @@ fun ExploreSpace() {
 
                     Spacer(modifier = Modifier.width(16.dp))
 
+                    val next = LocalContext.current
+
                     // Event Info
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -137,7 +143,11 @@ fun ExploreSpace() {
                             text = "Indulge in the rich tapestry of Renaissance art",
                             color = Color(0xFFFFD54F),
                             textDecoration = Underline,
-                            fontSize = 14.sp
+                            fontSize = 14.sp,
+                            modifier = Modifier.clickable {
+                                val intent = Intent(next, ArtistPage::class.java)
+                                next.startActivity(intent)
+                            }
                         )
                         Text(
                             text = "+33 (0)1 23 45 67 89",
@@ -148,10 +158,11 @@ fun ExploreSpace() {
                     }
                 }
             }
-
+            val context = LocalContext.current
             // Button
             Button (
-                onClick = { /* TODO: Open Gallery */ },
+                onClick = { val intent = Intent(context, ArtistPage::class.java)
+                    context.startActivity(intent)},
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(50.dp),
